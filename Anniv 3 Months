@@ -1,0 +1,200 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untuk Sayangku Ardin — Dari Lisa</title>
+  <style>
+    :root{
+      --bg:#1b0a0a; /* dark maroon */
+      --card:#3b0f0f; /* deep red */
+      --accent:#ff3b3b; /* bright red */
+      --text:#ffecec;
+      --muted:#ffdede;
+      --glass: rgba(255,255,255,0.04);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#2b0b0b);color:var(--text);}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:36px}
+    .card{width:980px;max-width:96%;background:linear-gradient(180deg,var(--card),#2b0707);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6);padding:30px;position:relative;overflow:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .title{font-size:20px;font-weight:700;letter-spacing:0.6px}
+    .sub{font-size:13px;color:var(--muted)}
+    .stage{display:flex;gap:28px}
+    .left{flex:1}
+    .right{width:320px;flex-shrink:0}
+    .cover{height:220px;border-radius:12px;background:linear-gradient(135deg,rgba(255,59,59,0.12),rgba(0,0,0,0.25));display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .cover h1{margin:0;font-size:26px}
+    .cover p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+    .controls{margin-top:12px;display:flex;gap:8px}
+    button.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--text);cursor:pointer}
+    button.primary{background:var(--accent);color:white;border:none;box-shadow:0 6px 18px rgba(255,59,59,0.14)}
+    .letter{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;min-height:280px;position:relative;overflow:auto}
+    .letter p{line-height:1.6;color:var(--muted);margin:0 0 12px}
+    .meta{font-size:12px;color:#ffdede;margin-bottom:10px}
+    footer{position:absolute;left:30px;right:30px;bottom:20px;display:flex;justify-content:space-between;align-items:center}
+    .hearts-layer{position:fixed;inset:0;pointer-events:none}
+    /* typing reveal */
+    .hidden{opacity:0;transform:translateY(8px)}
+    .reveal{animation:reveal 0.6s forwards}
+    @keyframes reveal{to{opacity:1;transform:none}}/* small mobile tweaks */
+@media (max-width:720px){
+  .stage{flex-direction:column}
+  .right{width:100%}
+  footer{position:static;margin-top:16px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <header>
+        <div>
+          <div class="title">Untuk Ardin — Dari Lisa</div>
+          <div class="sub">Selamat 3 bulan 💌 — Sentuhan merah elegan khusus buat kamu</div>
+        </div>
+        <div class="meta">Klik di mana saja untuk kirim hearts ❤️</div>
+      </header><div class="stage">
+    <div class="left">
+      <div class="cover">
+        <h1>Halo, sayangg...</h1>
+        <p>Buka suratnya, dan rasain surprise kecilnya ♥</p>
+        <div class="controls">
+          <button class="btn" id="openBtn">Buka Surat</button>
+          <button class="btn" id="playBtn">Play Musik</button>
+          <button class="btn" id="pauseBtn" style="display:none">Pause Musik</button>
+        </div>
+      </div>
+
+      <div class="letter" id="letter" style="margin-top:18px">
+        <!-- letter content will be injected -->
+        <div id="letterInner" class="hidden"></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div style="background:var(--glass);padding:14px;border-radius:12px;min-height:120px">
+        <h3 style="margin:0 0 8px">Detail</h3>
+        <p style="margin:0;color:var(--muted)"><strong>Untuk:</strong> Ardin<br><strong>Dari:</strong> Lisa<br><strong>Occasion:</strong> 3 bulan</p>
+      </div>
+
+      <div style="margin-top:14px;background:rgba(255,255,255,0.02);padding:14px;border-radius:12px">
+        <h4 style="margin:0 0 8px">Petunjuk</h4>
+        <p style="margin:0;color:var(--muted);font-size:13px">Klik "Buka Surat" untuk menampilkan isi pesan. Klik di mana saja di halaman untuk memunculkan efek cinta. Gunakan tombol musik untuk menyalakan lagu.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="font-size:13px;color:var(--muted)">Dikirimkan dengan cinta oleh Lisa 💖</div>
+    <div style="font-size:12px;color:var(--muted)">Selamat 3 bulan — Semoga bahagia selalu</div>
+  </footer>
+
+  <div class="hearts-layer" id="hearts"></div>
+
+  <!-- Audio: replace source file 'assets/9-nyawa-rizky-febian.mp3' with actual file in same folder, or keep file path of your hosted mp3 -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="assets/9-nyawa-rizky-febian.mp3" type="audio/mpeg">
+    <!-- If you prefer to embed YouTube instead, replace this audio element with an iframe embed. -->
+  </audio>
+
+</div>
+
+  </div>  <script>
+    // The letter text (kept here so the page is self-contained)
+    const rawLetter = `halo sayangg.happy anniversary yang ke 3 bulan.
+
+dibulan bulan kemaren kita kena terpaan banyak banget yaa. banyak ujian banyak cobaannya bahkan kita lebih sering berantemnya. tapi seperti kata kamu setiap pasangan pasti ada pasang surutnya. begitupun kita dan itu tandanya rasa cinta sayang kita makin bertambah. aku percaya apa yang kamu bilang☺️
+
+sayang. aku mau jujur sama kamuu
+
+sekarang aku udah mulai terbuka dan aku lebih sering ngecek keadaan kamu dan nanya hal hal random atau sekedar kesukaan kamu. aku ga masalah kalo tiap harinya aku yang nanyain kamu. toh biarpun aku sering minta kamu nanya balik ke aku😭 aku minta maaf kalo aku lebih sering nuntut kamu bersikap apa yg aku mau yaa pdahal kamu jg baru mau inisiatif tapi aku sering buru buruin. dalem hati aku sebenernya mau tau kehidupan kamu gimana. dan aku jg seneng kalo kamu jg mau tau kehidupan aku gmna☺️. jadi kedepannya aku harap kita bisa saling tukar informasi yaa sayangku yaa? jujur aja di tanggal 6-7 november itu hari paling nyakitin buat akuu. dari malem itu aku nyesel udah berlebihan sama kamu. padahal kamu juga capek tapi aku malah bikin suasananya jadi ga bagus. belom lagi aku egois dan pengen kamu begni begitu.aku minta maaf sayang ya🙏🏻😖 aku emng ga jelas dan ngambekan. tapi aku tetep sayang sama kamu. dari malem itu aku nangisin kelakuan aku ke kamu. sampe besoknya aku nyaranin ke kamu untuk break dlu. tapi setelah aku nyaranin ke kamu malah aku yang kesepian😭 akhirnya ujung-ujungnya aku ovt ngerasa kamu mau ninggalin aku. disitu aku udah kya hancur. aku lebih sering nangis dari tmpt kerja sampe kerumah. pengen bgt telp kamu tapi kamu mau bobo. aku diposisi harus ngertiin kamu dan nahan emosional aku😭 dan rasanya ga enak bgt. mataku sampe bengkak besok paginya dan aku bilang ke kamu malemnya mataku sakit. pagi nya kepalaku pusing. jujur aja aku gamau ngasih tau ini pertama karena aku malu ga prnh ngasi tau ke siapapun kalo aku sedih. aku lebih sering ngumpet ngumpet dan gamau org lain tauu. kedua karena takut kamu khawatir dan ngira ini semua krn kamu. bukann ya sayang yaa🥺 jangan nyalahin diri kamu sndiri. ini emg murni salah aku dan diri aku sndiri juga emg ga jelas. tapi dari sini aku belajar buat nerima klo kamu mau sndiri dlu. aku belajar juga buat nahan emosi aku mskipun aku nya ovt parah takut kamu pergi dari aku, but its okeyy😊 aku berhasil ngadepinnya. satu hal lagii
+
+aku tau aku pernah bikin kamu diposisi yang samaa. dan aku tau rasanyaa ga enak bgt. aku juga mikir trnyata kamu diposisi ini se enggak enak itu😖 aku mau minta maaf kalo pernah buat kamu ngalamin hal yg sama. aku ngerti apa yang aku tuai itu yang aku panen. aku dpt konsekuensinya dari kamu. dan aku terima itu🥺 
+
+karena hal kaya gni ga enak buat satu sama lain. aku punya solusi gimana kalo kedepannya diantara kita gaada hal kaya gni lagi? aku juga ga akan berbuat hal yang sama. krn tau rasanya ga enak bgt😖 ya sayang yaa? bisakah? kedepannya kalo pun berantem kita bisa kan saling tanyaa salah kita dmna dan langsung baikan seperti semula🥺 aku mau kita ttp baik baik aja smpe selamanya. biarpun nnti ada pasang surutnya aku berhaarap banget kita bisa saling ngerti satu sama lain. aku berusaha supaya ga egois lagi dan kita saling ngingatin satu sama lain ya sayang ya? bisa kan? aku tau aku ngambekan dan kamu org paling sabaar yang selalu ngadepin aku. aku cmn berharap kita ga capek satu sama lain. kedepannya pun kalo slh satu dr kita ad yg mau sndiri dlu boleh ya saling tau kabar masing2 kan sayang? aku juga bakal lakuin hal yang sama. aku udh mulai biasain untuk selalu inget ngasih kabar ke kamu krn gamau kamu khawatir🥺 aku berusaha bgt biarpun aku sering lupaan tp ttp terus ingetin aku dan jangan tinggalin aku ya sayang yaa😭🥺 aku mohonn bangett. aku bakalan usaha bgt buat ngertiin kamuu okeyy. aku janjii bakal lebih baik lagii. maukan ttp bareng2 sterusnya sama aku? 🥺 aku banyak kurangnya sayang, aku seneng banget tau kamu nerima aku apa adanya. aku juga seneng bersyukur banget bisa punya kamu dihidup aku. sekarang rasanya gaada kamu sehari kaya setahun bhkann aku aja ga sanggup rasanya sampe kebawa ke mimpi saking aku beratnya kangen sama kamu. kamu udah jadi rumah buat aku? kamu keberatan ga sayang kalo aku ngemis2 kasih sayang kamu?🥺 kamu keberatan ga sayang kalo aku jadiin kamu rumah aku? kamu udah org tersayang yg gabisa aku lupain. harus jauh dr kamu itu nyakitin ditambah kita ldr itu lebih nyakitin 😖. aku mau bgt kita serumah. semoga aja doa doa aku terkabul ya sayang yaa pengen cepet ketemu kamu dan bisa sering ketemu kamu di real life☺️ aku sayang kamuu bangett bangett se duniaa se jagat rayaa.
+
+makasih sayang udah effort bacain pesan aku yappingan aku bacotan aku ini. semoga kamu banyak rezekinya selalu dikelilingi hal hal baik, sehat selalu dan cinta ke aku selaluu 😘😘 aku cinta kamuu aku sayang kamuu. selamat 3 bulan sayangkuu
+
+kecup manisss : muachhh😘😘`;
+
+    const letterInner = document.getElementById('letterInner');
+    const openBtn = document.getElementById('openBtn');
+    const bgAudio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+
+    function typeOut(text, holder){
+      holder.innerHTML='';
+      const paragraphs = text.split('\n\n');
+      let delay = 0;
+      paragraphs.forEach((para, idx) => {
+        const p = document.createElement('p');
+        p.className='hidden';
+        p.textContent = para;
+        holder.appendChild(p);
+        setTimeout(()=>{p.classList.add('reveal'); p.classList.remove('hidden')}, delay);
+        delay += Math.min(900, 200 + para.length*8);
+      });
+    }
+
+    openBtn.addEventListener('click', ()=>{
+      if(letterInner.innerHTML.trim() === ''){
+        typeOut(rawLetter, letterInner);
+        openBtn.textContent = 'Surat Dibuka';
+        openBtn.classList.add('primary');
+      }
+      // scroll into view
+      letterInner.parentElement.scrollIntoView({behavior:'smooth'});
+    });
+
+    playBtn.addEventListener('click', async ()=>{
+      try{
+        await bgAudio.play();
+        playBtn.style.display='none'; pauseBtn.style.display='inline-block';
+      }catch(e){
+        alert('Untuk memutar musik, pastikan file "assets/9-nyawa-rizky-febian.mp3" ada di folder "assets" atau izinkan pemutaran di browser.');
+      }
+    });
+    pauseBtn.addEventListener('click', ()=>{bgAudio.pause(); pauseBtn.style.display='none'; playBtn.style.display='inline-block'});
+
+    // Heart effect on click
+    const heartsLayer = document.getElementById('hearts');
+    document.addEventListener('click', (e)=>{
+      // spawn hearts at click
+      const x = e.clientX; const y = e.clientY;
+      for(let i=0;i<3;i++){
+        spawnHeart(x + (Math.random()*40-20), y + (Math.random()*40-20));
+      }
+    });
+
+    function spawnHeart(x,y){
+      const el = document.createElement('div');
+      el.textContent = '❤';
+      el.style.position='fixed';
+      el.style.left=(x)+'px';
+      el.style.top=(y)+'px';
+      el.style.pointerEvents='none';
+      el.style.fontSize=(12 + Math.random()*18)+'px';
+      el.style.opacity='0.95';
+      el.style.transform='translateY(0) scale(1)';
+      el.style.transition='transform 1.2s cubic-bezier(.2,.9,.2,1), opacity 1.2s';
+      heartsLayer.appendChild(el);
+      requestAnimationFrame(()=>{
+        const dx = (Math.random()*160-80);
+        const dy = -(80 + Math.random()*120);
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(${1+Math.random()*0.3})`;
+        el.style.opacity='0';
+      });
+      setTimeout(()=>{heartsLayer.removeChild(el)}, 1400);
+    }
+
+    // small accessibility: allow space to open
+    document.addEventListener('keydown', (e)=>{if(e.code==='Space'){openBtn.click();e.preventDefault();}});
+
+    // Prevent text selection drag annoyance
+    document.addEventListener('dragstart', (e)=>e.preventDefault());
+  </script></body>
+</html>
